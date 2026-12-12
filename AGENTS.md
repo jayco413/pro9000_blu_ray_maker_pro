@@ -58,7 +58,7 @@ database/bluraystudio/postgresql/   SQL partials (DataManager migrations)
 eng/                           packaging script and vendored NuGet packages
 scripts/                       disc/ (image and libbluray helpers, shipped in releases), wsl/ (local test PostgreSQL),
                                credentials/ (store a database password in the OS credential store, test a login)
-tools/vm-gui-test/             real-desktop GUI test driver for Windows and Ubuntu VMs
+tools/vm-gui-test/             real-desktop GUI test config for the shared vm-gui-test harness (Windows/Ubuntu VMs)
 Project Specific Guidelines/   code conventions for this solution (start at README.md)
 docs/                          ROADMAP.md, architecture/, decisions/, research/, guidelines/, testing/,
                                implementation_plans/ (one plan per development endeavor)

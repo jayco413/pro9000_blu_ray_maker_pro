@@ -7,6 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- The opt-in real-desktop GUI test now runs on the shared
+  [vm-gui-test](https://github.com/jayco413/jayco413_vm_gui_test) harness: `tools/vm-gui-test` holds only its
+  `vm-gui-test.json` and a README (the copied driver scripts are gone); the disc plan it uses is named by
+  `BDMAKER_GUI_TEST_PLAN`.
+
 ## [0.1.0] - 2026-12-12
 
 First public release, under the MIT License. Development started in December 2026 as an in-house tool that authored
