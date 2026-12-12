@@ -50,7 +50,7 @@ jobs:
       - name: Package (zip + MSI)
         shell: pwsh
         run: pwsh -File eng/package.ps1 -Version "$($env:GITHUB_REF_NAME.TrimStart('v'))" -Runtime win-x64 -Msi -SmokeTest -OutputDirectory artifacts
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-windows
           path: |
@@ -70,7 +70,7 @@ jobs:
       - name: Package (tar.gz)
         shell: pwsh
         run: pwsh -File eng/package.ps1 -Version "$($env:GITHUB_REF_NAME.TrimStart('v'))" -Runtime linux-x64 -SmokeTest -OutputDirectory artifacts
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-linux
           path: artifacts/*.tar.gz
