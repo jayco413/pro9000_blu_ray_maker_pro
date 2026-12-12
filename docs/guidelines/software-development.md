@@ -78,7 +78,7 @@ skip with a message otherwise.
 1. `dotnet build` shows 0 warnings, 0 errors; `dotnet test` all pass (unit and, when the environment allows, integration).
 2. Round-trip suite passes for a generated minimal disc and for each new writer feature.
 3. GUI headless tests (`tests/BluRayMakerPro9000.Ui.Tests`) pass; for visible GUI changes, also check on a real Windows
-   and Linux desktop (`tools/vm-gui-test` automates this for Hyper-V VMs).
+   and Linux desktop (`tools/vm-gui-test` automates this for Hyper-V VMs with the shared vm-gui-test harness).
 4. `bdmaker doctor` passes on a clean checkout (tools located, versions logged).
 5. Pull request reviewed before merge (`CONTRIBUTING.md`); CHANGELOG.md updated.
 

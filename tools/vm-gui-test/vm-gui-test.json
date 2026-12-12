@@ -1,0 +1,76 @@
+{
+  "name": "bdmaker-gui",
+  "vms": ["windows", "ubuntu"],
+  "build": {
+    "windows": "dotnet publish BluRayMakerPro9000/BluRayMakerPro9000.csproj -c Release -r win-x64 --self-contained -o {out}/app",
+    "linux": "dotnet publish BluRayMakerPro9000/BluRayMakerPro9000.csproj -c Release -r linux-x64 --self-contained -o {out}/app"
+  },
+  "artifact": "{out}/app",
+  "app": {"windows": "{app_dir}\\BluRayMakerPro9000.exe", "linux": "{app_dir}/BluRayMakerPro9000"},
+  "process": "BluRayMakerPro9000",
+  "title": "Blu Ray Maker Pro 9000",
+  "state_env": "BDMAKER_UI_STATE",
+  "unset_env": ["DOTNET_ENVIRONMENT"],
+  "window": {"maximize": true},
+  "files": [{"from": "$BDMAKER_GUI_TEST_PLAN", "to": "plan"}],
+  "install": {
+    "windows": ["Remove-Item \"$env:LOCALAPPDATA\\BluRayMakerPro9000\\recent.json\" -ErrorAction SilentlyContinue"],
+    "linux": ["rm -f ~/.local/share/BluRayMakerPro9000/recent.json"]
+  },
+  "ready": {"name": "starts with the Welcome window", "expr": "find(s.get('windows', []), key='^welcome$') is not None", "timeout": 60},
+  "error_ignore": ["OpenGL", "org.freedesktop.IBus"],
+  "steps": [
+    {"let": {
+      "win": "lambda s, prefix: next((x for x in s['windows'] if (x.get('key') or '').startswith(prefix)), None)",
+      "ctl": "lambda s, name, prefix=None: ((win(s, prefix) or {}).get('controls', {}) if prefix else s.get('controls', {})).get(name) or {}",
+      "active": "lambda s: next((x for x in s['windows'] if x['active']), None)"
+    }},
+    {"shot": "01-start"},
+    {"check": "status says the settings did not load (no database configured)", "expr": "s['status']", "contains": "Settings not loaded"},
+    {"check": "toolbar is on screen", "expr": "all(ctl(s, n) for n in ['ToolProjects', 'ToolPreview', 'ToolDoctor', 'KeywordBox'])", "equals": true},
+
+    {"click": "center(ctl(s, 'KeywordBox')['rect'])"},
+    {"type": {"windows": "{files}\\plan\\disc-plan.json", "linux": "{files}/plan/disc-plan.json"}},
+    {"key": "Return"},
+    {"wait_until": "win(s, 'preview:') is not None and win(s, 'preview:')['active']", "timeout": 15,
+     "name": "typing a plan path in the Go to bar opens its preview"},
+    {"check": "the Go to bar is cleared", "expr": "ctl(s, 'KeywordBox').get('text') in ('', None)", "equals": true},
+    {"check": "status bar knows the current plan", "expr": "(s.get('currentPlan') or '').endswith('disc-plan.json')", "equals": true},
+    {"let": {"START": "ctl(s, 'PreviewWhere', 'preview:').get('text') or ''"}},
+    {"check": "preview starts on the main menu", "expr": "START", "contains": "main"},
+    {"shot": "02-preview"},
+
+    {"click": "center(ctl(s, 'RemoteRight', 'preview:')['rect'])"},
+    {"wait": 1},
+    {"let": {"MOVED": "ctl(s, 'PreviewWhere', 'preview:').get('text') or ''"}},
+    {"check": "remote Right moves the selection", "expr": "MOVED != START and 'main' in MOVED", "equals": true},
+    {"click": "center(ctl(s, 'RemoteOk', 'preview:')['rect'])"},
+    {"wait": 1.5},
+    {"check": "remote OK activates the button", "expr": "(ctl(s, 'PreviewWhere', 'preview:').get('text') or '') != MOVED", "equals": true},
+    {"shot": "03-after-ok"},
+    {"click": "center(ctl(s, 'RemoteTopMenu', 'preview:')['rect'])"},
+    {"wait": 1},
+    {"check": "Top Menu returns to the main menu", "expr": "ctl(s, 'PreviewWhere', 'preview:').get('text') or ''", "contains": "main"},
+
+    {"click": "center(ctl(s, 'ToolValidate')['rect'])"},
+    {"wait_until": "win(s, 'check:') is not None and ctl(s, 'CheckSummary', 'check:').get('text') not in (None, '', 'Checking...')",
+     "timeout": 20, "name": "Check opens and checks the plan"},
+    {"click": "center(ctl(s, 'ToolDoctor')['rect'])"},
+    {"wait_until": "'did not load' in (ctl(s, 'DoctorSummary', 'doctor').get('text') or '')", "timeout": 15,
+     "name": "Doctor explains the missing settings"},
+    {"click": "center(ctl(s, 'ToolProjects')['rect'])"},
+    {"wait_until": "'Could not list' in (ctl(s, 'ProjectsMessage', 'projects').get('text') or '')", "timeout": 30,
+     "name": "Projects explains it cannot reach the database"},
+    {"shot": "04-windows"},
+
+    {"let": {"COUNT": "len(s['windows'])", "BEFORE": "active(s)['key']"}},
+    {"key": "ctrl+Tab"},
+    {"check": "Ctrl+Tab switches windows", "expr": "active(s) is not None and active(s)['key'] != BEFORE", "equals": true},
+    {"key": "ctrl+F4"},
+    {"check": "Ctrl+F4 closes the active window", "expr": "len(s['windows']) == COUNT - 1", "equals": true},
+    {"let": {"TARGET": "active(s)['key']"}},
+    {"double_click": "(lambda tb: (tb[0] + tb[2] // 3, tb[1] + tb[3] // 2))(active(s)['titleBarScreen'])"},
+    {"check": "double-clicking a window title maximizes it", "expr": "next(x['state'] for x in s['windows'] if x['key'] == TARGET)", "equals": "Maximized"},
+    {"shot": "05-maximized"}
+  ]
+}
