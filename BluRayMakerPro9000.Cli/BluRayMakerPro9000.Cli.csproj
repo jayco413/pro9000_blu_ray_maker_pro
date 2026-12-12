@@ -15,7 +15,7 @@
 
   <ItemGroup>
     <!-- Stable System.CommandLine for .NET 10: parsing, help, validation and cancellation (ADR-free: a library choice). -->
-    <PackageReference Include="System.CommandLine" Version="2.0.15" />
+    <PackageReference Include="System.CommandLine" Version="3.0.1" />
   </ItemGroup>
 
   <ItemGroup>
