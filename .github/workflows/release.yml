@@ -1,0 +1,111 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: "true"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "true"
+
+jobs:
+  # Releases come only from tags on master, and only after the tests pass on the tagged commit.
+  verify:
+    name: Verify tag and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Tag must be on master
+        run: |
+          git fetch --no-tags origin master
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/master || { echo "::error::$GITHUB_REF_NAME is not on master"; exit 1; }
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Start the loopback test PostgreSQL
+        run: |
+          sudo bash scripts/wsl/setup-local-test-postgres.sh
+          echo "BDMAKER_TEST_POSTGRES=Host=127.0.0.1;Port=5432;Username=bdstudio_test;Database=postgres;Timeout=15;Pooling=false" >> "$GITHUB_ENV"
+      - name: Build and test
+        run: |
+          dotnet build BluRayMakerPro9000.slnx -c Release
+          dotnet test BluRayMakerPro9000.slnx -c Release --no-build
+
+  windows:
+    name: Windows archive and MSI
+    needs: verify
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      # WiX 5 comes from NuGet through the installer project's WixToolset.Sdk project SDK; nothing to install.
+      - name: Package (zip + MSI)
+        shell: pwsh
+        run: pwsh -File eng/package.ps1 -Version "$($env:GITHUB_REF_NAME.TrimStart('v'))" -Runtime win-x64 -Msi -SmokeTest -OutputDirectory artifacts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-windows
+          path: |
+            artifacts/*.zip
+            artifacts/*.msi
+          if-no-files-found: error
+
+  linux:
+    name: Linux archive
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Package (tar.gz)
+        shell: pwsh
+        run: pwsh -File eng/package.ps1 -Version "$($env:GITHUB_REF_NAME.TrimStart('v'))" -Runtime linux-x64 -SmokeTest -OutputDirectory artifacts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-linux
+          path: artifacts/*.tar.gz
+          if-no-files-found: error
+
+  publish:
+    name: GitHub Release
+    needs: [windows, linux]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Checksums
+        working-directory: dist
+        run: sha256sum -- * > SHA256SUMS && cat SHA256SUMS
+      - name: Release notes from CHANGELOG.md
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" '
+            index($0, "## [" v "]") == 1 { on = 1; next }
+            on && /^## \[/ { exit }
+            on { print }
+          ' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then echo "Blu Ray Maker Pro 9000 $version." > notes.md; fi
+          cat notes.md
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          prerelease=""
+          case "$version" in *-*) prerelease="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" dist/* --title "Blu Ray Maker Pro 9000 $version" --notes-file notes.md $prerelease

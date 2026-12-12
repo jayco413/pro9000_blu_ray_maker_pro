@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "BluRayMakerPro9000.Cli": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "DOTNET_ENVIRONMENT": "LocalDevelopment"
+      }
+    }
+  }
+}

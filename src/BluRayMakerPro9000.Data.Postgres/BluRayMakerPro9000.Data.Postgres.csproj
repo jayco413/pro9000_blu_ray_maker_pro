@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>PostgreSQL storage for Blu Ray Maker Pro 9000 projects through DataManager: repositories, database module and schema deployment.</Description>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BluRayMakerPro9000.Domain\BluRayMakerPro9000.Domain.csproj" />
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <!-- Pinned exactly: packed locally from the DataManager repository (nuget.config, DataManagerLocalPackages). -->
+    <PackageReference Include="JayCo413.DataManager.Base" Version="[2.1.1]" />
+    <PackageReference Include="JayCo413.DataManager.PostgreSql" Version="[2.1.1]" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The schema this build deploys and requires, shipped beside the assembly. -->
+    <Content Include="..\..\database\bluraystudio\postgresql\*.sql" Link="StudioDatabasePartials\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="BluRayMakerPro9000.Data.Postgres.Tests" />
+  </ItemGroup>
+
+</Project>

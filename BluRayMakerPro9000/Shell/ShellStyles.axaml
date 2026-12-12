@@ -1,0 +1,79 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- A big toolbar button: icon over a label. -->
+  <Style Selector="Button.tool">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Padding" Value="6,4" />
+    <Setter Property="Margin" Value="1,0" />
+    <Setter Property="MinWidth" Value="58" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.tool:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#80FFFFFF" />
+    <Setter Property="BorderBrush" Value="#FF6F86B5" />
+  </Style>
+  <Style Selector="Button.tool:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#B0FFFFFF" />
+  </Style>
+  <Style Selector="Button.tool Image">
+    <Setter Property="Width" Value="34" />
+    <Setter Property="Height" Value="34" />
+  </Style>
+  <Style Selector="Button.tool TextBlock">
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="#FF1C2B4A" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="Margin" Value="0,2,0,0" />
+  </Style>
+  <Style Selector="Border.toolgroup">
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="BorderBrush" Value="{DynamicResource ToolGroupBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Padding" Value="3,3,3,1" />
+    <Setter Property="Margin" Value="3,4" />
+  </Style>
+  <Style Selector="TextBlock.groupcaption">
+    <Setter Property="FontSize" Value="9" />
+    <Setter Property="Foreground" Value="#FF44557A" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBlock.status">
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Margin" Value="8,0" />
+  </Style>
+  <Style Selector="TextBlock.heading">
+    <Setter Property="FontSize" Value="18" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Foreground" Value="#FF1C2B4A" />
+  </Style>
+  <Style Selector="TextBlock.hint">
+    <Setter Property="Foreground" Value="#FF5A6478" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <!-- A strip of buttons along the bottom of a document window. -->
+  <Style Selector="Border.buttonstrip">
+    <Setter Property="Background" Value="#FFE8ECF4" />
+    <Setter Property="BorderBrush" Value="#FFB8C2D6" />
+    <Setter Property="BorderThickness" Value="0,1,0,0" />
+    <Setter Property="Padding" Value="6" />
+  </Style>
+  <Style Selector="Border.buttonstrip Button">
+    <Setter Property="Margin" Value="0,0,6,0" />
+  </Style>
+  <!-- Buttons on the dark keyword bar: light, so they read clearly. -->
+  <Style Selector="Button.keyword">
+    <Setter Property="Background" Value="#FFF2F5FB" />
+    <Setter Property="Foreground" Value="#FF1C2B4A" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.keyword:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#FFFFFFFF" />
+    <Setter Property="Foreground" Value="#FF0A246A" />
+  </Style>
+</Styles>

@@ -1,0 +1,55 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <!--
+    The UpgradeCode must never change: it is how a newer installer finds and replaces an older install.
+    The product version comes from the desktop app's file version, so bumping <Version> in Directory.Build.props is
+    enough.
+  -->
+  <Package
+    Name="Blu Ray Maker Pro 9000"
+    Manufacturer="Slade Digital, LLC"
+    Version="!(bind.FileVersion.GuiExe)"
+    UpgradeCode="81A06DB7-1860-4926-BCA6-92C922DF820C"
+    Scope="perMachine">
+
+    <!-- Same-version upgrades let a rebuilt installer replace an install of the same version instead of adding a
+         second entry in Installed apps. -->
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="AppIcon.ico" SourceFile="$(var.AssetsDir)AppIcon.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/jayco413/pro9000_blu_ray_maker_pro" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="Blu Ray Maker Pro 9000" />
+    </StandardDirectory>
+
+    <Feature Id="Main">
+      <Component Directory="INSTALLFOLDER">
+        <!-- An advertised shortcut lives with the exe's component, which keeps the per-machine package ICE-clean. -->
+        <File Id="GuiExe" Source="$(var.PublishDir)BluRayMakerPro9000.exe" KeyPath="yes">
+          <Shortcut
+            Id="StartMenuShortcut"
+            Directory="ProgramMenuFolder"
+            Name="Blu Ray Maker Pro 9000"
+            Description="Author Blu-ray discs: films, chapters, subtitles and menus, from project to disc image."
+            WorkingDirectory="INSTALLFOLDER"
+            Icon="AppIcon.ico"
+            Advertise="yes" />
+        </File>
+      </Component>
+
+      <!-- The bdmaker command line runs from any terminal: the install folder is appended to the machine PATH and
+           removed again on uninstall. New terminals pick it up; ones already open keep their old PATH. -->
+      <Component Directory="INSTALLFOLDER" Id="CliOnPath">
+        <File Id="CliExe" Source="$(var.PublishDir)bdmaker.exe" KeyPath="yes" />
+        <Environment Id="PathEntry" Name="PATH" Value="[INSTALLFOLDER]" Action="set" Part="last" Permanent="no" System="yes" />
+      </Component>
+
+      <Files Directory="INSTALLFOLDER" Include="$(var.PublishDir)**">
+        <Exclude Files="$(var.PublishDir)BluRayMakerPro9000.exe" />
+        <Exclude Files="$(var.PublishDir)bdmaker.exe" />
+      </Files>
+    </Feature>
+  </Package>
+</Wix>

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>External media tool orchestration for Blu Ray Maker Pro 9000: tool discovery, probing, encode planning, capacity budgeting, muxing and the build stage cache.</Description>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BluRayMakerPro9000.Domain\BluRayMakerPro9000.Domain.csproj" />
+    <ProjectReference Include="..\BluRayMakerPro9000.Authoring\BluRayMakerPro9000.Authoring.csproj" />
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="BluRayMakerPro9000.Media.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Blu Ray Maker Pro 9000: desktop editor for Blu-ray disc projects and disc plans (Windows and Linux), with a menu designer, remote-control preview, capacity budget and build runner.</Description>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ApplicationIcon>..\Assets\AppIcon.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.1" />
+    <PackageReference Include="JayCo413.AvaloniaMdi" Version="1.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\src\BluRayMakerPro9000.AppSupport\BluRayMakerPro9000.AppSupport.csproj" />
+    <ProjectReference Include="..\src\BluRayMakerPro9000.Authoring\BluRayMakerPro9000.Authoring.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="..\Assets\AppIcon.ico" Link="Assets\AppIcon.ico" />
+    <AvaloniaResource Include="..\Assets\AppIcon-1024.png" Link="Assets\AppIcon-1024.png" />
+    <AvaloniaResource Include="..\Assets\Toolbar\*.png" Link="Assets\Toolbar\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="appsettings*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="BluRayMakerPro9000.Ui.Tests" />
+  </ItemGroup>
+
+</Project>

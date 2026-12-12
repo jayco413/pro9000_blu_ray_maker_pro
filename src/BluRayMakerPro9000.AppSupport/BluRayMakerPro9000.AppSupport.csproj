@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Composition and configuration shared by the Blu Ray Maker Pro 9000 GUI and command line: dependency injection, environment selection and options binding.</Description>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BluRayMakerPro9000.Domain\BluRayMakerPro9000.Domain.csproj" />
+    <ProjectReference Include="..\BluRayMakerPro9000.Authoring\BluRayMakerPro9000.Authoring.csproj" />
+    <ProjectReference Include="..\BluRayMakerPro9000.Media\BluRayMakerPro9000.Media.csproj" />
+    <ProjectReference Include="..\BluRayMakerPro9000.Data.Postgres\BluRayMakerPro9000.Data.Postgres.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.11" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="10.0.11" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="10.0.11" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.11" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.11" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="BluRayMakerPro9000.AppSupport.Tests" />
+  </ItemGroup>
+
+</Project>

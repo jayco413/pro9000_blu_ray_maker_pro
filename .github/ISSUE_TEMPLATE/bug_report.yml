@@ -1,0 +1,70 @@
+name: Bug report
+description: Something does not work as documented.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Security problems go through private reporting instead (see SECURITY.md).
+        Please remove private paths, host names and credentials from anything you paste.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `bdmaker --version`, or the installer / commit you used.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - Linux
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - bdmaker (command line)
+        - Desktop editor
+        - Installer / release archive
+        - Disc output (BDMV, menus, navigation)
+        - Database / projects
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Commands or clicks, in order. Attach a minimal disc plan or project export if it helps (no copyrighted media).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include error messages and the exit code.
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: bdmaker doctor output
+      render: text
+  - type: textarea
+    id: player
+    attributes:
+      label: Player (for playback problems)
+      description: Player or software, model, firmware if known, disc media, and whether libbluray tools / VLC show the same problem.

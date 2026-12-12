@@ -1,0 +1,10 @@
+* text=auto
+*.png binary
+*.jpg binary
+*.ttf binary
+*.otf binary
+*.wav binary
+*.sh text eol=lf
+*.sql text eol=lf
+*.ico binary
+*.nupkg binary

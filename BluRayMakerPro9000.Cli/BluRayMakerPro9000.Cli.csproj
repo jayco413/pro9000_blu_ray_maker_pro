@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>bdmaker: the Blu Ray Maker Pro 9000 command line. Creates and edits database-stored disc projects and runs the authoring pipeline from source media to a validated Blu-ray ISO.</Description>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>bdmaker</AssemblyName>
+    <ApplicationIcon>..\Assets\AppIcon.ico</ApplicationIcon>
+    <RootNamespace>BluRayMakerPro9000.Cli</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\src\BluRayMakerPro9000.AppSupport\BluRayMakerPro9000.AppSupport.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Stable System.CommandLine for .NET 10: parsing, help, validation and cancellation (ADR-free: a library choice). -->
+    <PackageReference Include="System.CommandLine" Version="2.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="appsettings*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="BluRayMakerPro9000.Cli.Tests" />
+  </ItemGroup>
+
+</Project>

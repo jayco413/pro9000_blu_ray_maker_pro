@@ -1,0 +1,44 @@
+<Solution>
+  <Folder Name="/Guidelines/">
+    <File Path="AGENTS.md" />
+  </Folder>
+  <Project Path="BluRayMakerPro9000/BluRayMakerPro9000.csproj" />
+  <Project Path="BluRayMakerPro9000.Cli/BluRayMakerPro9000.Cli.csproj" />
+  <Folder Name="/Application Support/">
+    <Project Path="src/BluRayMakerPro9000.AppSupport/BluRayMakerPro9000.AppSupport.csproj" />
+  </Folder>
+  <Folder Name="/Project Models/">
+    <Project Path="src/BluRayMakerPro9000.Domain/BluRayMakerPro9000.Domain.csproj" />
+    <Project Path="src/BluRayMakerPro9000.Authoring/BluRayMakerPro9000.Authoring.csproj" />
+    <Project Path="src/BluRayMakerPro9000.Media/BluRayMakerPro9000.Media.csproj" />
+    <Project Path="src/BluRayMakerPro9000.Data.Postgres/BluRayMakerPro9000.Data.Postgres.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="src/BluRayMakerPro9000.Domain.Tests/BluRayMakerPro9000.Domain.Tests.csproj" />
+    <Project Path="src/BluRayMakerPro9000.Authoring.Tests/BluRayMakerPro9000.Authoring.Tests.csproj" />
+    <Project Path="src/BluRayMakerPro9000.Media.Tests/BluRayMakerPro9000.Media.Tests.csproj" />
+    <Project Path="src/BluRayMakerPro9000.Data.Postgres.Tests/BluRayMakerPro9000.Data.Postgres.Tests.csproj" />
+    <Project Path="src/BluRayMakerPro9000.AppSupport.Tests/BluRayMakerPro9000.AppSupport.Tests.csproj" />
+    <Project Path="src/BluRayMakerPro9000.Cli.Tests/BluRayMakerPro9000.Cli.Tests.csproj" />
+    <Project Path="tests/BluRayMakerPro9000.Ui.Tests/BluRayMakerPro9000.Ui.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Pipelines/">
+    <File Path=".github/workflows/ci.yml" />
+    <File Path=".github/workflows/release.yml" />
+    <File Path=".github/dependabot.yml" />
+    <File Path="eng/package.ps1" />
+    <File Path="eng/check-portability.sh" />
+  </Folder>
+  <Folder Name="/Installer/">
+    <Project Path="BluRayMakerPro9000.Installer/BluRayMakerPro9000.Installer.wixproj">
+      <Build Project="false" />
+    </Project>
+  </Folder>
+  <Folder Name="/User Documentation/">
+    <File Path="User Documentation/USER_DOCUMENTATION.md" />
+  </Folder>
+  <Folder Name="/User Documentation/BluRayMakerPro9000/">
+    <File Path="User Documentation/BluRayMakerPro9000/INDEX.md" />
+    <File Path="User Documentation/BluRayMakerPro9000/Disc Plan Windows.md" />
+  </Folder>
+</Solution>

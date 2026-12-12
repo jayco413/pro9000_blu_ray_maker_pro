@@ -1,0 +1,30 @@
+<!-- Colors of the application shell. The toolbar groups each get their own color, like the big toolbar the look is modeled on. -->
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <LinearGradientBrush x:Key="ShellToolbarBackground" StartPoint="0%,0%" EndPoint="0%,100%">
+    <GradientStop Offset="0" Color="#FFF4F6FB" />
+    <GradientStop Offset="1" Color="#FFD5DCEA" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="ToolGroupProjectBackground" StartPoint="0%,0%" EndPoint="0%,100%">
+    <GradientStop Offset="0" Color="#FFE3EEFF" />
+    <GradientStop Offset="1" Color="#FFB9D1F7" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="ToolGroupDiscBackground" StartPoint="0%,0%" EndPoint="0%,100%">
+    <GradientStop Offset="0" Color="#FFF1E6FF" />
+    <GradientStop Offset="1" Color="#FFD3BEF3" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="ToolGroupToolsBackground" StartPoint="0%,0%" EndPoint="0%,100%">
+    <GradientStop Offset="0" Color="#FFE3F7EF" />
+    <GradientStop Offset="1" Color="#FFB5E3D0" />
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="ToolGroupBorder" Color="#FF8A9BB8" />
+  <LinearGradientBrush x:Key="ShellKeywordBarBackground" StartPoint="0%,0%" EndPoint="0%,100%">
+    <GradientStop Offset="0" Color="#FF29407A" />
+    <GradientStop Offset="1" Color="#FF162650" />
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="ShellStatusBackground" Color="#FFE4E7EE" />
+  <SolidColorBrush x:Key="MdiDesktopBackground" Color="#FF8F9BB0" />
+  <SolidColorBrush x:Key="StatusOkBrush" Color="#FF1E7B34" />
+  <SolidColorBrush x:Key="StatusWarningBrush" Color="#FFB36B00" />
+  <SolidColorBrush x:Key="StatusFailedBrush" Color="#FFB3261E" />
+</ResourceDictionary>

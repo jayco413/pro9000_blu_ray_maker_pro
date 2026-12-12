@@ -1,0 +1,144 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mdi="using:JayCo413.AvaloniaMdi"
+        x:Class="BluRayMakerPro9000.Shell.MainWindow"
+        Title="Blu Ray Maker Pro 9000"
+        Icon="/Assets/AppIcon.ico"
+        Width="1280" Height="860" MinWidth="800" MinHeight="560"
+        WindowStartupLocation="CenterScreen">
+  <DockPanel>
+    <Menu DockPanel.Dock="Top" Name="MainMenu">
+      <MenuItem Header="_File">
+        <MenuItem Header="_New project..." Click="OnNewProject" InputGesture="Ctrl+Shift+N" />
+        <MenuItem Header="_Projects" Click="OnProjects" InputGesture="Ctrl+P" />
+        <MenuItem Header="Open disc _plan..." Click="OnOpenPlan" InputGesture="Ctrl+O" />
+        <MenuItem Name="RecentMenu" Header="_Recent" />
+        <Separator />
+        <MenuItem Header="E_xit" Click="OnExit" />
+      </MenuItem>
+      <MenuItem Header="_Project">
+        <MenuItem Header="_Titles" Click="OnTitles" />
+        <MenuItem Header="_Chapters" Click="OnChapters" />
+        <MenuItem Header="_Assets" Click="OnAssets" />
+        <MenuItem Header="_Menus" Click="OnMenus" />
+        <Separator />
+        <MenuItem Header="_Validate project" Click="OnValidateProject" />
+      </MenuItem>
+      <MenuItem Header="_Disc">
+        <MenuItem Header="_Preview with remote" Click="OnPreview" InputGesture="F5" />
+        <MenuItem Header="_Check plan" Click="OnValidate" />
+        <MenuItem Header="_Budget" Click="OnBudget" />
+        <MenuItem Header="B_uild" Click="OnBuild" />
+      </MenuItem>
+      <MenuItem Name="WindowMenu" Header="_Window" />
+      <MenuItem Header="_Help">
+        <MenuItem Header="_Keywords and shortcuts" Click="OnHelp" InputGesture="F1" />
+        <MenuItem Header="_Doctor" Click="OnDoctor" />
+        <Separator />
+        <MenuItem Header="_About Blu Ray Maker Pro 9000" Click="OnAbout" />
+      </MenuItem>
+    </Menu>
+
+    <!-- The big toolbar: labeled icons in colored groups. -->
+    <Border DockPanel.Dock="Top" Background="{DynamicResource ShellToolbarBackground}" BorderBrush="#FF8A9BB8" BorderThickness="0,0,0,1">
+      <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+        <StackPanel Orientation="Horizontal" Margin="2,0">
+          <Border Classes="toolgroup" Background="{DynamicResource ToolGroupProjectBackground}">
+            <StackPanel>
+              <StackPanel Orientation="Horizontal">
+                <Button Classes="tool" Name="ToolProjects" Click="OnProjects" ToolTip.Tip="List, create, import and export projects (Ctrl+P)" AutomationProperties.Name="Projects">
+                  <StackPanel><Image Source="/Assets/Toolbar/projects.png" /><TextBlock Text="Projects" /></StackPanel>
+                </Button>
+                <Button Classes="tool" Name="ToolNew" Click="OnNewProject" ToolTip.Tip="Start a new project" AutomationProperties.Name="New">
+                  <StackPanel><Image Source="/Assets/Toolbar/new.png" /><TextBlock Text="New" /></StackPanel>
+                </Button>
+                <Button Classes="tool" Name="ToolTitles" Click="OnTitles" ToolTip.Tip="Titles of the current project" AutomationProperties.Name="Titles">
+                  <StackPanel><Image Source="/Assets/Toolbar/titles.png" /><TextBlock Text="Titles" /></StackPanel>
+                </Button>
+                <Button Classes="tool" Name="ToolChapters" Click="OnChapters" ToolTip.Tip="Chapters of the current project" AutomationProperties.Name="Chapters">
+                  <StackPanel><Image Source="/Assets/Toolbar/chapters.png" /><TextBlock Text="Chapters" /></StackPanel>
+                </Button>
+                <Button Classes="tool" Name="ToolAssets" Click="OnAssets" ToolTip.Tip="Media files of the current project" AutomationProperties.Name="Assets">
+                  <StackPanel><Image Source="/Assets/Toolbar/assets.png" /><TextBlock Text="Assets" /></StackPanel>
+                </Button>
+                <Button Classes="tool" Name="ToolMenus" Click="OnMenus" ToolTip.Tip="Design the menus of the current project" AutomationProperties.Name="Menus">
+                  <StackPanel><Image Source="/Assets/Toolbar/menus.png" /><TextBlock Text="Menus" /></StackPanel>
+                </Button>
+              </StackPanel>
+              <TextBlock Classes="groupcaption" Text="PROJECT" />
+            </StackPanel>
+          </Border>
+          <Border Classes="toolgroup" Background="{DynamicResource ToolGroupDiscBackground}">
+            <StackPanel>
+              <StackPanel Orientation="Horizontal">
+                <Button Classes="tool" Name="ToolOpenPlan" Click="OnOpenPlan" ToolTip.Tip="Open a disc plan (Ctrl+O)" AutomationProperties.Name="Open Plan">
+                  <StackPanel><Image Source="/Assets/Toolbar/open-plan.png" /><TextBlock Text="Open Plan" /></StackPanel>
+                </Button>
+                <Button Classes="tool" Name="ToolPreview" Click="OnPreview" ToolTip.Tip="Try the disc's menus with a remote control (F5)" AutomationProperties.Name="Preview">
+                  <StackPanel><Image Source="/Assets/Toolbar/preview.png" /><TextBlock Text="Preview" /></StackPanel>
+                </Button>
+                <Button Classes="tool" Name="ToolValidate" Click="OnValidate" ToolTip.Tip="Check the disc plan for problems" AutomationProperties.Name="Check">
+                  <StackPanel><Image Source="/Assets/Toolbar/validate.png" /><TextBlock Text="Check" /></StackPanel>
+                </Button>
+                <Button Classes="tool" Name="ToolBudget" Click="OnBudget" ToolTip.Tip="Will it fit on the disc?" AutomationProperties.Name="Budget">
+                  <StackPanel><Image Source="/Assets/Toolbar/budget.png" /><TextBlock Text="Budget" /></StackPanel>
+                </Button>
+                <Button Classes="tool" Name="ToolBuild" Click="OnBuild" ToolTip.Tip="Build the disc" AutomationProperties.Name="Build">
+                  <StackPanel><Image Source="/Assets/Toolbar/build.png" /><TextBlock Text="Build" /></StackPanel>
+                </Button>
+              </StackPanel>
+              <TextBlock Classes="groupcaption" Text="DISC" />
+            </StackPanel>
+          </Border>
+          <Border Classes="toolgroup" Background="{DynamicResource ToolGroupToolsBackground}">
+            <StackPanel>
+              <StackPanel Orientation="Horizontal">
+                <Button Classes="tool" Name="ToolDoctor" Click="OnDoctor" ToolTip.Tip="Check settings, tools and the database" AutomationProperties.Name="Doctor">
+                  <StackPanel><Image Source="/Assets/Toolbar/doctor.png" /><TextBlock Text="Doctor" /></StackPanel>
+                </Button>
+                <Button Classes="tool" Name="ToolWindows" ToolTip.Tip="Arrange the open windows" AutomationProperties.Name="Windows">
+                  <StackPanel><Image Source="/Assets/Toolbar/windows.png" /><TextBlock Text="Windows ▾" /></StackPanel>
+                  <Button.Flyout>
+                    <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                      <MenuItem Header="Cascade" Click="OnCascade" />
+                      <MenuItem Header="Tile side by side" Click="OnTileVertical" />
+                      <MenuItem Header="Tile stacked" Click="OnTileHorizontal" />
+                      <MenuItem Header="Close all" Click="OnCloseAll" />
+                    </MenuFlyout>
+                  </Button.Flyout>
+                </Button>
+                <Button Classes="tool" Name="ToolHelp" Click="OnHelp" ToolTip.Tip="Keywords and shortcuts (F1)" AutomationProperties.Name="Help">
+                  <StackPanel><Image Source="/Assets/Toolbar/help.png" /><TextBlock Text="Help" /></StackPanel>
+                </Button>
+              </StackPanel>
+              <TextBlock Classes="groupcaption" Text="TOOLS" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+
+    <!-- The keyword bar: type where to go. -->
+    <Border DockPanel.Dock="Top" Background="{DynamicResource ShellKeywordBarBackground}" Padding="8,5">
+      <DockPanel>
+        <TextBlock DockPanel.Dock="Left" Text="Go to:" Foreground="White" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,8,0" />
+        <Button DockPanel.Dock="Right" Classes="keyword" Name="KeywordsButton" Content="Keywords" Margin="6,0,0,0" Click="OnHelp" AutomationProperties.Name="Keywords" />
+        <Button DockPanel.Dock="Right" Classes="keyword" Name="GoButton" Content="Go" Width="56" Margin="6,0,0,0" Click="OnGo" IsDefault="False" AutomationProperties.Name="Go" />
+        <TextBox Name="KeywordBox" PlaceholderText="Type a project name, a disc plan path or a keyword (doctor, budget, help) and click Go"
+                 AutomationProperties.Name="Keyword" KeyDown="OnKeywordKeyDown" />
+      </DockPanel>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Background="{DynamicResource ShellStatusBackground}" BorderBrush="#FFB0B8C8" BorderThickness="0,1,0,0" Height="24">
+      <DockPanel>
+        <TextBlock DockPanel.Dock="Right" Classes="status" Name="StatusDatabase" />
+        <TextBlock DockPanel.Dock="Right" Classes="status" Name="StatusActor" />
+        <TextBlock DockPanel.Dock="Right" Classes="status" Name="StatusEnvironment" />
+        <TextBlock DockPanel.Dock="Right" Classes="status" Name="StatusContext" />
+        <TextBlock Classes="status" Name="StatusMessage" Text="Ready" TextTrimming="CharacterEllipsis" />
+      </DockPanel>
+    </Border>
+
+    <mdi:MdiDesktop Name="Desktop" />
+  </DockPanel>
+</Window>

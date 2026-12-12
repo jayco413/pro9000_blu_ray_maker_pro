@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Deterministic Blu-ray (BDMV) writers: index, movie objects, playlists, clip info, sound data, Interactive Graphics menus and the HDMV navigation compiler.</Description>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BluRayMakerPro9000.Domain\BluRayMakerPro9000.Domain.csproj" />
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="BluRayMakerPro9000.Authoring.Tests" />
+  </ItemGroup>
+
+</Project>

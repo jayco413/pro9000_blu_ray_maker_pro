@@ -1,0 +1,50 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+  <!--
+    Builds BluRayMakerPro9000-Setup.msi: the desktop app and the bdmaker command line in one per-machine package.
+    WiX 5 is used on purpose: WiX 6 and later require the Open Source Maintenance Fee for revenue-generating use.
+    Both apps are published self-contained for win-x64 first, so the target PC needs no .NET runtime. Publishing takes
+    a minute or two, so the solution does not build this project by default. Build it with:
+      dotnet build BluRayMakerPro9000.Installer -c Release
+  -->
+  <PropertyGroup>
+    <OutputName>BluRayMakerPro9000-Setup</OutputName>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- ICE61 warns about AllowSameVersionUpgrades, which is deliberate (see Package.wxs). -->
+    <SuppressIces>ICE61</SuppressIces>
+    <GuiProject>$(MSBuildThisFileDirectory)..\BluRayMakerPro9000\BluRayMakerPro9000.csproj</GuiProject>
+    <CliProject>$(MSBuildThisFileDirectory)..\BluRayMakerPro9000.Cli\BluRayMakerPro9000.Cli.csproj</CliProject>
+    <AppPublishDir>$(MSBuildThisFileDirectory)obj\$(Configuration)\publish\</AppPublishDir>
+    <DefineConstants>PublishDir=$(AppPublishDir);AssetsDir=$(MSBuildThisFileDirectory)..\Assets\</DefineConstants>
+    <!-- Version, FileVersion and InformationalVersion (Directory.Build.props, or -p: on the command line) flow into both
+         publishes, so a release build stamps the apps, and through the GUI's file version the MSI, consistently. -->
+    <PublishVersionProperties>-p:Version=$(Version) -p:FileVersion=$(FileVersion) -p:InformationalVersion=$(InformationalVersion)</PublishVersionProperties>
+  </PropertyGroup>
+
+  <!--
+    Both apps publish into one folder. They share the same runtime and libraries, so the common files are identical.
+    The command line's appsettings.json is a superset of the desktop app's (it adds the Tools section), so it is
+    copied over the shared one after both publishes. The output path is passed without its trailing backslash, which
+    would otherwise escape the closing quote. Separate dotnet processes keep the apps' own build settings out of the
+    WiX build.
+  -->
+  <Target Name="PublishApps" BeforeTargets="BeforeBuild">
+    <RemoveDir Directories="$(AppPublishDir)" />
+    <Exec Command="dotnet publish &quot;$(GuiProject)&quot; -c $(Configuration) -r win-x64 --self-contained true -o &quot;$(AppPublishDir.TrimEnd('\'))&quot; -nologo $(PublishVersionProperties)" />
+    <Exec Command="dotnet publish &quot;$(CliProject)&quot; -c $(Configuration) -r win-x64 --self-contained true -o &quot;$(AppPublishDir.TrimEnd('\'))&quot; -nologo $(PublishVersionProperties)" />
+    <!-- Publish copies content files only when newer, so the desktop app's appsettings.json can survive the second
+         publish. Copy the command line's superset explicitly. -->
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)..\BluRayMakerPro9000.Cli\appsettings.json" DestinationFolder="$(AppPublishDir)" />
+    <!-- The helper scripts (UDF image, libbluray build and checks) install as scripts\ beside bdmaker.exe, the same
+         layout as the release archives (eng/package.ps1); LICENSE goes along with the binaries. -->
+    <ItemGroup>
+      <HelperScripts Include="$(MSBuildThisFileDirectory)..\scripts\disc\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(HelperScripts)" DestinationFolder="$(AppPublishDir)scripts" />
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)..\LICENSE" DestinationFolder="$(AppPublishDir)" />
+    <ItemGroup>
+      <PublishedSymbols Include="$(AppPublishDir)**\*.pdb" />
+    </ItemGroup>
+    <Delete Files="@(PublishedSymbols)" />
+  </Target>
+</Project>

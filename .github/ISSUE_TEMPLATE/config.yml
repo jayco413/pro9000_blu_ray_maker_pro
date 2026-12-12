@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/jayco413/pro9000_blu_ray_maker_pro/security/advisories/new
+    about: Please report security problems privately, not as public issues.
+  - name: Documentation
+    url: https://github.com/jayco413/pro9000_blu_ray_maker_pro/blob/master/User%20Documentation/USER_DOCUMENTATION.md
+    about: Installing, configuring and using Blu Ray Maker Pro 9000.
