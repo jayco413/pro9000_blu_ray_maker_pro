@@ -16,7 +16,7 @@ following the maintainer's existing C# conventions.
   `Project Specific Guidelines/SOLUTION_ARCHITECTURE_GUIDELINES.md`.
 - Store projects in PostgreSQL on a server the user controls (a trusted network, not the public internet): a
   production and a development database; tests use throwaway databases on loopback. Access only through
-  JayCo413.DataManager 2.1.1 (PostgreSql), schema via SQL partials.
+  JayCo413.DataManager (PostgreSql; 2.1.1 at the time), schema via SQL partials.
 - Two front ends over the same application services: WPF GUI (`BluRayMakerPro9000`; replaced by Avalonia in
   [ADR-0005](0005-avalonia-gui-with-mdi.md)) and CLI (`bdmaker`, used by agents).
 - The database holds the authoring model, asset references and fingerprints, probe data and build records; media stay

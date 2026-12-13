@@ -11,7 +11,7 @@
 
 
   <ItemGroup>
-    <!-- Pinned exactly: packed locally from the DataManager repository (nuget.config, DataManagerLocalPackages). -->
+    <!-- Pinned exactly; published on nuget.org from https://github.com/jayco413/jayco413_data_manager. -->
     <PackageReference Include="JayCo413.DataManager.Base" Version="[2.1.2]" />
     <PackageReference Include="JayCo413.DataManager.PostgreSql" Version="[2.1.2]" />
   </ItemGroup>
