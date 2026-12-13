@@ -3,7 +3,7 @@
 `bdmaker` is the complete scriptable interface to Blu Ray Maker Pro 9000. Everything the desktop editor does with a
 project can be done here, so scripts and AI coding agents can drive it.
 
-Before the first run, set `DOTNET_ENVIRONMENT` and configure the database (see [INSTALLATION.md](../INSTALLATION.md)
+Before the first run, set `BDMAKER_ENVIRONMENT` and configure the database (see [INSTALLATION.md](../INSTALLATION.md)
 and [CONFIGURATION.md](../CONFIGURATION.md)). `bdmaker --help` and `bdmaker <command> --help` list every option.
 
 ## Common options
@@ -97,7 +97,7 @@ Outputs under a configured read-only media root are refused.
 ## Example
 
 ```sh
-export DOTNET_ENVIRONMENT=Development
+export BDMAKER_ENVIRONMENT=Development
 bdmaker doctor
 bdmaker db deploy
 bdmaker project create --slug my-disc --title "My Disc"

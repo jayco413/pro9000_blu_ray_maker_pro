@@ -17,7 +17,8 @@ Shipped defaults (override them per machine, see `User Documentation/CONFIGURATI
 - **Tests never connect to a non-loopback server.** Integration tests create and drop their own databases on
   127.0.0.1 (`BDMAKER_TEST_POSTGRES` overrides the connection string).
 - Writing to production (deploying the schema, importing or editing a project from a script or agent session) happens
-  only on purpose. The executables refuse to pick an environment: `DOTNET_ENVIRONMENT` must be set; CLI writes in the
+  only on purpose. The executables refuse to pick an environment: `DOTNET_ENVIRONMENT` (per process) or `BDMAKER_ENVIRONMENT`
+  (per user; never set `DOTNET_ENVIRONMENT` account-wide) must be set; CLI writes in the
   Production environment also need `--confirm-database <database>`.
 
 ## 2. Credentials

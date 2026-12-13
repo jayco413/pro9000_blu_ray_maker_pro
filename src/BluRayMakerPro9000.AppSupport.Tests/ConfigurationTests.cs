@@ -20,7 +20,7 @@ namespace BluRayMakerPro9000.AppSupport.Tests
         {
             StudioConfigurationException exception = Assert.Throws<StudioConfigurationException>(() => StudioEnvironment.Resolve(new FakeEnvironment()));
 
-            Assert.Contains("DOTNET_ENVIRONMENT is not set", exception.Message, StringComparison.Ordinal);
+            Assert.Contains("BDMAKER_ENVIRONMENT is not set (nor DOTNET_ENVIRONMENT)", exception.Message, StringComparison.Ordinal);
         }
 
         [Theory]
@@ -33,6 +33,36 @@ namespace BluRayMakerPro9000.AppSupport.Tests
             environment.Variables["DOTNET_ENVIRONMENT"] = value;
 
             Assert.Equal(expected, StudioEnvironment.Resolve(environment));
+        }
+
+        [Fact]
+        public void TheProductVariableSelectsTheEnvironmentWhenDotnetEnvironmentIsNotSet()
+        {
+            FakeEnvironment environment = new();
+            environment.Variables["BDMAKER_ENVIRONMENT"] = "development";
+
+            Assert.Equal("Development", StudioEnvironment.Resolve(environment));
+        }
+
+        [Fact]
+        public void DotnetEnvironmentWinsOverTheProductVariable()
+        {
+            FakeEnvironment environment = new();
+            environment.Variables["BDMAKER_ENVIRONMENT"] = "Development";
+            environment.Variables["DOTNET_ENVIRONMENT"] = "Production";
+
+            Assert.Equal("Production", StudioEnvironment.Resolve(environment));
+        }
+
+        [Fact]
+        public void AnUnknownProductVariableIsRefusedByName()
+        {
+            FakeEnvironment environment = new();
+            environment.Variables["BDMAKER_ENVIRONMENT"] = "Prod";
+
+            StudioConfigurationException exception = Assert.Throws<StudioConfigurationException>(() => StudioEnvironment.Resolve(environment));
+
+            Assert.StartsWith("BDMAKER_ENVIRONMENT='Prod'", exception.Message, StringComparison.Ordinal);
         }
 
         [Fact]

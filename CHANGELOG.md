@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `BDMAKER_ENVIRONMENT` selects the environment when `DOTNET_ENVIRONMENT` is not set. It is read only by this
+  product, so it is the variable to set for a user account; the docs no longer tell you to set `DOTNET_ENVIRONMENT`
+  account-wide (every .NET program reads that one). `DOTNET_ENVIRONMENT` still works and wins when both are set.
+
 ### Changed
 
 - The opt-in real-desktop GUI test now runs on the shared
