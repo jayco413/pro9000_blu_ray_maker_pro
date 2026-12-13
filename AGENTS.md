@@ -55,10 +55,10 @@ BluRayMakerPro9000.Installer/  WiX 5 MSI; not built by the solution by default
 src/                           libraries (domain, authoring, media, data, app support) and their tests
 tests/                         UI tests and the proof-of-concept disc builder (tests/integration-poc/)
 database/bluraystudio/postgresql/   SQL partials (DataManager migrations)
-eng/                           packaging script and vendored NuGet packages
+eng/                           packaging script and portability check
 scripts/                       disc/ (image and libbluray helpers, shipped in releases), wsl/ (local test PostgreSQL),
                                credentials/ (store a database password in the OS credential store, test a login)
-tools/vm-gui-test/             real-desktop GUI test driver for Windows and Ubuntu VMs
+tools/vm-gui-test/             real-desktop GUI test config for the shared vm-gui-test harness (Windows/Ubuntu VMs)
 Project Specific Guidelines/   code conventions for this solution (start at README.md)
 docs/                          ROADMAP.md, architecture/, decisions/, research/, guidelines/, testing/,
                                implementation_plans/ (one plan per development endeavor)

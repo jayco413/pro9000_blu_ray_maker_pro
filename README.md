@@ -10,7 +10,7 @@ UDF 2.50 image and burned.
 
 ## Status
 
-**Early software, v0.1.0.** The disc-format core (BDMV writers, IG menu encoder, navigation compiler) has built and
+**Early software, v0.1.1.** The disc-format core (BDMV writers, IG menu encoder, navigation compiler) has built and
 validated a complete four-feature BD-25 disc with menus, checked with libbluray and VLC. The end-to-end pipeline is
 not finished yet: `bdmaker disc build` currently takes a disc plan (`disc-plan.json`) plus tsMuxeR-muxed clips, and
 encoding, menu rendering and muxing are done outside the tool. See [docs/ROADMAP.md](docs/ROADMAP.md) for what works
@@ -63,7 +63,7 @@ Configuration (database host, credentials, tool paths, workspaces, read-only med
 ## Quick start (command line)
 
 ```sh
-export DOTNET_ENVIRONMENT=Development        # PowerShell: $env:DOTNET_ENVIRONMENT = 'Development'
+export BDMAKER_ENVIRONMENT=Development       # PowerShell: $env:BDMAKER_ENVIRONMENT = 'Development'
 bdmaker doctor                               # tools, WSL, database, media roots, workspaces
 bdmaker db deploy                            # create or upgrade the schema in the configured database
 bdmaker project create --slug my-disc --title "My Disc"
@@ -83,8 +83,7 @@ Run `bdmaker --help` or `bdmaker <command> --help` for every option. Command ref
 
 ## Build from source
 
-Needs the [.NET 10 SDK](https://dotnet.microsoft.com/download). All NuGet dependencies restore from nuget.org and
-`eng/packages/`.
+Needs the [.NET 10 SDK](https://dotnet.microsoft.com/download). All NuGet dependencies restore from nuget.org.
 
 ```sh
 dotnet build BluRayMakerPro9000.slnx

@@ -14,7 +14,7 @@ namespace BluRayMakerPro9000.Cli
         {
             ArgumentNullException.ThrowIfNull(context);
             CommonOptions common = new();
-            RootCommand root = new("bdmaker: Blu Ray Maker Pro 9000 command line. The environment comes from DOTNET_ENVIRONMENT.");
+            RootCommand root = new("bdmaker: Blu Ray Maker Pro 9000 command line. The environment comes from DOTNET_ENVIRONMENT, or BDMAKER_ENVIRONMENT when that is not set.");
             root.Options.Add(common.Json);
             root.Options.Add(common.ConfirmDatabase);
             root.Subcommands.Add(DoctorCommand.Create(context, common));

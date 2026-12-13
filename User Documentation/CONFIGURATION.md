@@ -30,10 +30,12 @@ loaded, for example:
 
 ## The environment
 
-`DOTNET_ENVIRONMENT` selects the environment and must be one of `LocalDevelopment`, `Development`, `Test`, `Staging`
-or `Production` (case does not matter). There is deliberately no default: without it `bdmaker` stops with a message
-saying so, and the desktop app starts with only the disc plan windows working. See
-[INSTALLATION.md](INSTALLATION.md#first-run) for how to set it once for your account.
+`BDMAKER_ENVIRONMENT` selects the environment and must be one of `LocalDevelopment`, `Development`, `Test`,
+`Staging` or `Production` (case does not matter). `DOTNET_ENVIRONMENT`, when set, wins over it: use that for one
+process (a script, a test, a debug profile), never for your whole account, because every .NET program reads it. There
+is deliberately no default: without either `bdmaker` stops with a message saying so, and the desktop app starts with
+only the disc plan windows working. See [INSTALLATION.md](INSTALLATION.md#first-run) for how to set it once for your
+account.
 
 ## The override folder
 
@@ -69,7 +71,8 @@ Other variables the programs read:
 
 | Variable | Meaning |
 |---|---|
-| `DOTNET_ENVIRONMENT` | The environment (required, see above). |
+| `BDMAKER_ENVIRONMENT` | The environment (required unless `DOTNET_ENVIRONMENT` is set, see above). |
+| `DOTNET_ENVIRONMENT` | The environment for one process; wins over `BDMAKER_ENVIRONMENT`. |
 | `BDMAKER_CONFIG_DIR` | The override folder (optional). |
 | `BDMAKER_UI_STATE` | Desktop app only: write the open windows and named controls to this JSON file (used by GUI tests). |
 

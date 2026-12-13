@@ -37,3 +37,6 @@ TestResults/
 
 # maintainer-specific portability patterns (eng/check-portability.sh)
 eng/portability-patterns.local
+
+# Real-desktop GUI test output
+vm-gui-test-output/
