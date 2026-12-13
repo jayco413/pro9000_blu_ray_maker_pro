@@ -63,7 +63,7 @@ Configuration (database host, credentials, tool paths, workspaces, read-only med
 ## Quick start (command line)
 
 ```sh
-export DOTNET_ENVIRONMENT=Development        # PowerShell: $env:DOTNET_ENVIRONMENT = 'Development'
+export BDMAKER_ENVIRONMENT=Development       # PowerShell: $env:BDMAKER_ENVIRONMENT = 'Development'
 bdmaker doctor                               # tools, WSL, database, media roots, workspaces
 bdmaker db deploy                            # create or upgrade the schema in the configured database
 bdmaker project create --slug my-disc --title "My Disc"

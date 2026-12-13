@@ -67,17 +67,21 @@ repository they live in `scripts/disc/`.
 ## First run
 
 The program reads `appsettings.json` and `appsettings.<Environment>.json` from its install folder (read-only), then
-your own overrides. There is deliberately no default environment: `DOTNET_ENVIRONMENT` must name one of
-`LocalDevelopment`, `Development`, `Test`, `Staging` or `Production`, or `bdmaker` stops with a message saying so.
-Set it for your account once (the installer does not set it, because the variable is shared by every .NET program):
+your own overrides. There is deliberately no default environment: `BDMAKER_ENVIRONMENT` (or `DOTNET_ENVIRONMENT`,
+which wins when both are set) must name one of `LocalDevelopment`, `Development`, `Test`, `Staging` or `Production`,
+or `bdmaker` stops with a message saying so. Set `BDMAKER_ENVIRONMENT` for your account once; it is read only by this
+product (the installer does not set it):
 
 ```powershell
-[Environment]::SetEnvironmentVariable('DOTNET_ENVIRONMENT', 'Development', 'User')   # Windows
+[Environment]::SetEnvironmentVariable('BDMAKER_ENVIRONMENT', 'Development', 'User')   # Windows
 ```
 
 ```sh
-echo 'export DOTNET_ENVIRONMENT=Development' >> ~/.profile                              # Linux
+echo 'export BDMAKER_ENVIRONMENT=Development' >> ~/.profile                              # Linux
 ```
+
+Do **not** set `DOTNET_ENVIRONMENT` for your whole account: every .NET program on the machine reads it, so they would
+all start in that environment. Keep it for one process (a script, a test run, a debug profile).
 
 Then configure the database host, credentials, workspaces, read-only media roots and tool paths as described in
 [CONFIGURATION.md](CONFIGURATION.md), store the database password in your OS credential store, and run:
@@ -90,7 +94,7 @@ bdmaker db deploy
 The desktop app (Blu Ray Maker Pro 9000 in the Start menu, or `BluRayMakerPro9000` on Linux) has the project
 explorer, menu designer, disc plan preview with a remote control, plan check, budget and build windows; see
 [the editor guide](BluRayMakerPro9000/INDEX.md). `bdmaker` remains the complete interface for scripts and agents
-([command reference](BluRayMakerPro9000.Cli/INDEX.md)). Without `DOTNET_ENVIRONMENT` the app still starts: the disc
+([command reference](BluRayMakerPro9000.Cli/INDEX.md)). Without an environment the app still starts: the disc
 plan windows work and the project windows explain what is missing.
 
 ### Database password

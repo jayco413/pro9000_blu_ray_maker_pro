@@ -27,7 +27,8 @@ taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
    `scripts/wsl/setup-local-test-postgres.sh` as root once (it creates the `bdstudio_test` role with trust on
    127.0.0.1 only), or set `BDMAKER_TEST_POSTGRES` to your own loopback connection string. Without a server these
    tests skip with a message; CI runs them against a PostgreSQL service.
-4. Running the apps locally: set `DOTNET_ENVIRONMENT` (`LocalDevelopment` or `Development`) and see
+4. Running the apps locally: set `BDMAKER_ENVIRONMENT` (`LocalDevelopment` or `Development`; the launch profiles set
+   `DOTNET_ENVIRONMENT`, which wins) and see
    [User Documentation/CONFIGURATION.md](User%20Documentation/CONFIGURATION.md) for the database and tool settings.
    `dotnet run --project BluRayMakerPro9000.Cli -- doctor` shows what is missing.
 5. Optional, for disc-format work: the libbluray command-line tools (`scripts/disc/build-libbluray-tools.sh`), FFmpeg,
