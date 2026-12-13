@@ -10,7 +10,7 @@ UDF 2.50 image and burned.
 
 ## Status
 
-**Early software, v0.1.0.** The disc-format core (BDMV writers, IG menu encoder, navigation compiler) has built and
+**Early software, v0.1.1.** The disc-format core (BDMV writers, IG menu encoder, navigation compiler) has built and
 validated a complete four-feature BD-25 disc with menus, checked with libbluray and VLC. The end-to-end pipeline is
 not finished yet: `bdmaker disc build` currently takes a disc plan (`disc-plan.json`) plus tsMuxeR-muxed clips, and
 encoding, menu rendering and muxing are done outside the tool. See [docs/ROADMAP.md](docs/ROADMAP.md) for what works

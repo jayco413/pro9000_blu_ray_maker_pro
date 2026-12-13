@@ -1,10 +1,10 @@
 # Roadmap
 
-Blu Ray Maker Pro 9000 is early software (v0.1.0). This page lists what works today and the open work, roughly in
+Blu Ray Maker Pro 9000 is early software (v0.1.1). This page lists what works today and the open work, roughly in
 priority order. It is a plan, not a promise: items move as contributors pick them up. Discuss bigger items in an issue
 before starting.
 
-## What works today (v0.1.0)
+## What works today (v0.1.1)
 
 - PostgreSQL project database: schema deployment (`bdmaker db deploy|status`), projects, assets, titles, segments,
   chapters, menus, pages and buttons, with validation, optimistic concurrency and an audit trail.

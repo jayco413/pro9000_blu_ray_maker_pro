@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-13
+
 ### Added
 
 - `BDMAKER_ENVIRONMENT` selects the environment when `DOTNET_ENVIRONMENT` is not set. It is read only by this
@@ -55,5 +57,6 @@ a complete four-feature BD-25 collection; this release makes it a standalone ope
 - Research library and engineering guidelines on BDMV formats, HDMV navigation, IG menus, encoding, subtitles,
   capacity and player compatibility.
 
-[Unreleased]: https://github.com/jayco413/pro9000_blu_ray_maker_pro/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/jayco413/pro9000_blu_ray_maker_pro/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/jayco413/pro9000_blu_ray_maker_pro/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/jayco413/pro9000_blu_ray_maker_pro/releases/tag/v0.1.0
