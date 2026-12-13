@@ -13,6 +13,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   [vm-gui-test](https://github.com/jayco413/jayco413_vm_gui_test) harness: `tools/vm-gui-test` holds only its
   `vm-gui-test.json` and a README (the copied driver scripts are gone); the disc plan it uses is named by
   `BDMAKER_GUI_TEST_PLAN`.
+- The `JayCo413.AvaloniaMdi` and `JayCo413.DataManager.*` packages now restore from nuget.org; the vendored
+  `eng/packages` folder and its package source are gone. `JayCo413.DataManager.Base` and `.PostgreSql` move from
+  2.1.1 to 2.1.2 (package metadata only; no API or behavior change).
 
 ## [0.1.0] - 2026-12-12
 

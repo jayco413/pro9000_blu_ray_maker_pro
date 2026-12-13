@@ -5,9 +5,6 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
-    ignore:
-      # Vendored in eng/packages until they are published on nuget.org (eng/packages/README.md).
-      - dependency-name: "JayCo413.*"
   - package-ecosystem: github-actions
     directory: "/"
     schedule:

@@ -83,8 +83,7 @@ Run `bdmaker --help` or `bdmaker <command> --help` for every option. Command ref
 
 ## Build from source
 
-Needs the [.NET 10 SDK](https://dotnet.microsoft.com/download). All NuGet dependencies restore from nuget.org and
-`eng/packages/`.
+Needs the [.NET 10 SDK](https://dotnet.microsoft.com/download). All NuGet dependencies restore from nuget.org.
 
 ```sh
 dotnet build BluRayMakerPro9000.slnx

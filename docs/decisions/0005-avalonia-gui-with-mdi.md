@@ -7,7 +7,8 @@ Date: 2026-12-12. Status: accepted (the user's direction).
 ADR-0001 planned a WPF desktop editor, which only runs on Windows; when the GUI was built it was still an empty
 shell. The maintainer wanted a classic toolbar and window-in-window layout (modeled on another of the maintainer's
 apps) and a GUI that also runs on Linux, so Avalonia was chosen. Avalonia has no MDI, so the MDI support was written as
-its own reusable MIT package (`JayCo413.AvaloniaMdi`), vendored with DataManager in `eng/packages/`.
+its own reusable MIT package (`JayCo413.AvaloniaMdi`), first vendored with DataManager in `eng/packages/` and, since
+2026-12-12, restored from nuget.org.
 
 ## Decision
 
