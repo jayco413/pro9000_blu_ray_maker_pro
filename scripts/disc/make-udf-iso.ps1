@@ -13,7 +13,7 @@
     than A-Z, 0-9 and _ replaced by _, at most 32 characters (BDMAKER_DISC if nothing is left).
 
 .EXAMPLE
-    pwsh -File make-udf-iso.ps1 -Source D:\discs\my_disc -Destination D:\discs\my_disc.iso -VolumeName MY_DISC
+    pwsh -File make-udf-iso.ps1 -Source .\my_disc -Destination .\my_disc.iso -VolumeName MY_DISC
 #>
 [CmdletBinding()]
 param(
