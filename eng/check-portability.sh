@@ -41,10 +41,11 @@ if hits=$(git grep -n -I -i -E --untracked --exclude-standard "$PATTERN" -- . ":
   echo "$hits"
   exit 1
 fi
-# Binary packages are skipped above; look inside the vendored NuGet packages too (DLLs can carry build paths).
+# Binary packages are skipped above; look inside any committed NuGet package too (DLLs can carry build paths).
+# None are committed today: every package restores from nuget.org.
 for pkg in $(git ls-files --cached --others --exclude-standard -- '*.nupkg'); do
   if unzip -p "$pkg" 2>/dev/null | LC_ALL=C grep -a -i -q -E "$PATTERN"; then
-    echo "Machine-specific values found inside $pkg (rebuild it deterministically, see eng/packages/README.md)"
+    echo "Machine-specific values found inside $pkg (rebuild it deterministically)"
     exit 1
   fi
 done
