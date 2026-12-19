@@ -10,7 +10,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Avalonia.Headless.XUnit" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Headless.XUnit" Version="12.2.2" />
     <PackageReference Include="Avalonia.Skia" Version="12.2.1" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
